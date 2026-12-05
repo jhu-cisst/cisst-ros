@@ -1,23 +1,15 @@
-<!--ts-->
-   * [cisst-ros](#cisst-ros)
-   * [Links](#links)
-   * [Dependencies](#dependencies)
-   * [Build](#build)
-   * [Main packages](#main-packages)
-      * [cisst ROS bridge](#cisst-ros-bridge)
-      * [cisst ROS CRTK bridge](#cisst-ros-crtk-bridge)
-   * [Examples](#examples)
-
-<!-- Added by: anton, at: 2021-01-28T15:59-05:00 -->
-
-<!--te-->
 
 # cisst-ros
 
 cisst/ROS integration package.  This package contains components that can be used to provide a bridge between  and ROS 1.  These components can be used to map a cisstMultiTask command or event to ROS topics and services.
 
+# License
+
+You may use cisst-ros under either the [MIT License](LICENSE) or the
+[CISST Software License Agreement](LICENSE-CISST), at your option.
+`LicenseRef-CISST` in source headers refers to `LICENSE-CISST`.
+
 # Links
- * License: http://github.com/jhu-cisst/cisst/blob/master/license.txt
  * JHU-LCSR software: http://jhu-lcsr.github.io/software/
 
 # Dependencies
