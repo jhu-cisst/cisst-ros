@@ -165,7 +165,7 @@ int main(int argc, char **argv)
     manager->KillAllAndWait(2.0 * cmn_s);
     manager->Cleanup();
 
-    cmnLogger::Kill();
+    cmnLog::Shutdown();
 
     return 0;
 }

@@ -50,8 +50,7 @@ void mts_ros_crtk_bridge_required::Configure(const std::string & _json_file)
     Json::Value _json_config;
     Json::Reader _json_reader;
     if (!_json_reader.parse(_json_stream, _json_config)) {
-        CMN_LOG_CLASS_INIT_ERROR << "Configure: failed to parse configuration\n"
-                                 << _json_reader.getFormattedErrorMessages();
+        this->Logger()->error("Configure: failed to parse configuration\n{}", _json_reader.getFormattedErrorMessages());
         return;
     }
 
@@ -66,16 +65,13 @@ void mts_ros_crtk_bridge_required::bridge_interface_required(const std::string &
     mtsManagerLocal * _component_manager = mtsComponentManager::GetInstance();
     mtsComponent * _component = _component_manager->GetComponent(_component_name);
     if (!_component) {
-        CMN_LOG_CLASS_INIT_ERROR << "bridge_interface_required: unable to find component \""
-                                 << _component_name << "\"" << std::endl;
+        this->Logger()->error("bridge_interface_required: unable to find component \"{}\"", _component_name);
         return;
     }
     // then try to find the interface
     mtsInterfaceRequired * _interface_required = _component->GetInterfaceRequired(_interface_name);
     if (!_interface_required) {
-        CMN_LOG_CLASS_INIT_ERROR << "bridge_interface_required: unable to find required interface \""
-                                 << _interface_name << "\" on component \""
-                                 << _component_name << "\"" << std::endl;
+        this->Logger()->error("bridge_interface_required: unable to find required interface \"{}\" on component \"{}\"", _interface_name, _component_name);
         return;
     }
 
@@ -161,9 +157,7 @@ void mts_ros_crtk_bridge_required::populate_interface_provided(const std::string
             this->AddPublisherFromCommandWrite<bool, CISST_RAL_MSG(std_msgs, Bool)>
                 (_interface_name, _command, _ros_topic);
         } else {
-            CMN_LOG_CLASS_INIT_WARNING << "populate_interface_provided: write command \"" << _command
-                                       << "\" is not recognized as a CRTK command so it was not automatically added to the provided interface \""
-                                       << _interface_name << "\" " << std::endl;
+            this->Logger()->warn("populate_interface_provided: write command \"{}\" is not recognized as a CRTK command so it was not automatically added to the provided interface \"{}\" ", _command, _interface_name);
         }
     }
 
@@ -196,9 +190,7 @@ void mts_ros_crtk_bridge_required::populate_interface_provided(const std::string
             this->AddSubscriberToCommandRead<mtsIntervalStatistics, CISST_RAL_MSG(cisst_msgs, IntervalStatistics)>
                 (_interface_name, _command, _ros_topic);
         } else {
-            CMN_LOG_CLASS_INIT_WARNING << "populate_interface_provided: read command \"" << _command
-                                       << "\" is not recognized as a CRTK command so it was not automatically added to the provided interface \""
-                                       << _interface_name << "\" " << std::endl;
+            this->Logger()->warn("populate_interface_provided: read command \"{}\" is not recognized as a CRTK command so it was not automatically added to the provided interface \"{}\" ", _command, _interface_name);
         }
     }
 
@@ -226,9 +218,7 @@ void mts_ros_crtk_bridge_required::populate_interface_provided(const std::string
             this->AddSubscriberToEventWrite<mtsMessage, CISST_RAL_MSG(std_msgs, String)>
                 (_interface_name, _event, _ros_topic);
         } else {
-            CMN_LOG_CLASS_INIT_WARNING << "populate_interface_provided: write event \"" << _event
-                                       << "\" is not recognized as a CRTK command so it was not automatically added to the provided interface \""
-                                       << _interface_name << "\" " << std::endl;
+            this->Logger()->warn("populate_interface_provided: write event \"{}\" is not recognized as a CRTK command so it was not automatically added to the provided interface \"{}\" ", _event, _interface_name);
         }
     }
 }

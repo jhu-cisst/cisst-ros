@@ -22,7 +22,7 @@ class mtsROSBridge;
 
 class mts_ros_crtk_bridge_provided: public mtsTaskPeriodic
 {
-    CMN_DECLARE_SERVICES(CMN_DYNAMIC_CREATION_ONEARG, CMN_LOG_ALLOW_DEFAULT);
+    CMN_DECLARE_SERVICES(CMN_DYNAMIC_CREATION_ONEARG);
 
 public:
     /*!  Constructor using an existing ros::NodeHandle.  This

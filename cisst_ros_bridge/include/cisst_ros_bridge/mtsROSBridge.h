@@ -100,8 +100,7 @@ public:
             }
         } else {
             CISST_RAL_ERROR("mtsROSPublisher::Execute: mtsFunction call failed");
-            CMN_LOG_RUN_ERROR << "mtsROSPublisher::Execute: " << result
-                              << " for " << m_name << std::endl;
+            cmnLog::Logger()->error("mtsROSPublisher::Execute: {} for {}", result, m_name);
         }
         return false;
     }
@@ -212,8 +211,7 @@ public:
             }
         } else if (result.Value() != mtsExecutionResult::FUNCTION_NOT_BOUND) {
             CISST_RAL_ERROR("mtsROStf2Broadcaster::Execute: mtsFunction call failed");
-            CMN_LOG_RUN_ERROR << "mtsROStf2Broadcaster::Execute: " << result
-                              << " for " << m_name << std::endl;
+            cmnLog::Logger()->error("mtsROStf2Broadcaster::Execute: {} for {}", result, m_name);
             return false;
         }
         return false;
@@ -306,8 +304,7 @@ public:
         mtsExecutionResult result = m_function(m_cisst_data);
         if (!result) {
             CISST_RAL_ERROR("mtsROSSubscriberWrite:Callback: mtsFunction call failed");
-            CMN_LOG_RUN_ERROR << "mtsROSSubscriberWrite:Callback: " << result
-                              << " for " << m_name << std::endl;
+            cmnLog::Logger()->error("mtsROSSubscriberWrite:Callback: {} for {}", result, m_name);
         }
     }
 
@@ -357,8 +354,7 @@ public:
         mtsExecutionResult result = m_function();
         if (!result) {
             CISST_RAL_ERROR("mtsROSSubscriberVoid:Callback: mtsFunction call failed");
-            CMN_LOG_RUN_ERROR << "mtsROSSubscriberVoid::Callback: " << result
-                              << " for " << m_name  << std::endl;
+            cmnLog::Logger()->error("mtsROSSubscriberVoid::Callback: {} for {}", result, m_name);
         }
     }
 
@@ -545,8 +541,7 @@ public:
             }
         } else {
             CISST_RAL_ERROR("mtsROSCommandReadService::Callback: mtsFunction call failed");
-            CMN_LOG_RUN_ERROR << "mtsROSCommandReadService::Callback: " << result
-                              << " for " << m_name << std::endl;
+            cmnLog::Logger()->error("mtsROSCommandReadService::Callback: {} for {}", result, m_name);
         }
         return false;
     }
@@ -561,8 +556,7 @@ public:
             }
         } else {
             CISST_RAL_ERROR("mtsROSCommandReadService::Callback: mtsFunction call failed");
-            CMN_LOG_RUN_ERROR << "mtsROSCommandReadService::Callback: " << result
-                              << " for " << m_name << std::endl;
+            cmnLog::Logger()->error("mtsROSCommandReadService::Callback: {} for {}", result, m_name);
         }
         return false;
     }
@@ -623,8 +617,7 @@ public:
             }
         } else {
             CISST_RAL_ERROR("mtsROSCommandQualifiedReadService::Callback: mtsFunction call failed");
-            CMN_LOG_RUN_ERROR << "mtsROSCommandQualifiedReadService::Callback: " << result
-                              << " for " << m_name << std::endl;
+            cmnLog::Logger()->error("mtsROSCommandQualifiedReadService::Callback: {} for {}", result, m_name);
         }
         return false;
     }
@@ -641,8 +634,7 @@ public:
             }
         } else {
             CISST_RAL_ERROR("mtsROSCommandQualifedReadService::Callback: mtsFunction call failed");
-            CMN_LOG_RUN_ERROR << "mtsROSCommandQualifiedReadService::Callback: " << result
-                              << " for " << m_name << std::endl;
+            cmnLog::Logger()->error("mtsROSCommandQualifiedReadService::Callback: {} for {}", result, m_name);
         }
         return false;
     }
@@ -731,7 +723,7 @@ protected:
 */
 class mtsROSBridge: public mtsTaskPeriodic
 {
-    CMN_DECLARE_SERVICES(CMN_NO_DYNAMIC_CREATION, CMN_LOG_ALLOW_DEFAULT);
+    CMN_DECLARE_SERVICES(CMN_NO_DYNAMIC_CREATION);
 
 public:
     /*!
@@ -1020,17 +1012,14 @@ bool mtsROSBridge::AddPublisherFromCommandRead(const std::string & interface_req
     }
     if (!interfaceRequired) {
         CISST_RAL_ERROR("mtsROSBridge::AddPublisherFromCommandRead: failed to create required interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddPublisherFromCommandRead: failed to create required interface \""
-                                 << interface_required << "\"" << std::endl;
+        this->Logger()->error("AddPublisherFromCommandRead: failed to create required interface \"{}\"", interface_required);
         return false;
     }
     mtsROSPublisherBase * new_pub =
         new mtsROSPublisher<_cisst_t, _ros_t>(name, m_node, queue_size, latched, initial_data);
     if (!interfaceRequired->AddFunction(function, new_pub->m_function)) {
         CISST_RAL_ERROR("mtsROSBridge::AddPublisherFromCommandRead: failed to create function.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddPublisherFromCommandRead: failed to add function \""
-                                 << function << "\" to interface required \""
-                                 << interface_required << "\"" << std::endl;
+        this->Logger()->error("AddPublisherFromCommandRead: failed to add function \"{}\" to interface required \"{}\"", function, interface_required);
         delete new_pub;
         return false;
     }
@@ -1051,17 +1040,14 @@ bool mtsROSBridge::AddSubscriberToCommandWrite(const std::string & interface_req
     }
     if (!interfaceRequired) {
         CISST_RAL_ERROR("mtsROSBridge::AddSubscriberToCommandWrite: failed to create required interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddSubscriberToCommandWrite: failed to create required interface \""
-                                 << interface_required << "\"" << std::endl;
+        this->Logger()->error("AddSubscriberToCommandWrite: failed to create required interface \"{}\"", interface_required);
         return false;
     }
     mtsROSSubscriberWrite<_cisst_t, _ros_t> * new_sub
         = new mtsROSSubscriberWrite<_cisst_t, _ros_t>(name, m_node);
     if (!interfaceRequired->AddFunction(function, new_sub->m_function)) {
         CISST_RAL_ERROR("mtsROSBridge::AddSubscriberToCommandWrite: failed to create function.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddSubscriberToCommandWrite: failed to add function \""
-                                 << function << "\" to interface required \""
-                                 << interface_required << "\"" << std::endl;
+        this->Logger()->error("AddSubscriberToCommandWrite: failed to add function \"{}\" to interface required \"{}\"", function, interface_required);
         delete new_sub;
         return false;
     }
@@ -1087,9 +1073,7 @@ bool mtsROSBridge::AddPublisherFromEventWrite(const std::string & interface_requ
     if (!interfaceRequired->AddEventHandlerWrite(&mtsROSEventWritePublisher<_cisst_t, _ros_t>::EventHandler,
                                                  new_pub, event)) {
         CISST_RAL_ERROR("mtsROSBridge::AddPublisherFromEventWrite: failed to add event handler to required interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddPublisherFromEventWrite: failed to add event handler for \""
-                                 << event << "\" to required interface \""
-                                 << interface_required << "\"" << std::endl;
+        this->Logger()->error("AddPublisherFromEventWrite: failed to add event handler for \"{}\" to required interface \"{}\"", event, interface_required);
         delete new_pub;
         return false;
     }
@@ -1116,8 +1100,7 @@ bool mtsROSBridge::AddPublisherFromCommandWrite(const std::string & interface_pr
                                             new_pub, command))
         {
             CISST_RAL_ERROR("mtsROSBridge::AddPublisherFromCommandWrite: failed to create provided interface.");
-            CMN_LOG_CLASS_INIT_ERROR << "AddPublisherFromCommandWrite: failed to create provided interface \""
-                                     << interface_provided << "\"" << std::endl;
+            this->Logger()->error("AddPublisherFromCommandWrite: failed to create provided interface \"{}\"", interface_provided);
             delete new_pub;
             return false;
         }
@@ -1138,8 +1121,7 @@ bool mtsROSBridge::AddSubscriberToCommandRead(const std::string & interface_prov
     }
     if (!interfaceProvided) {
         CISST_RAL_ERROR("mtsROSBridge::AddSubscriberToCommandRead: failed to create provided interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddSubscriberToCommandRead: failed to create provided interface \""
-                                 << interface_provided << "\"" << std::endl;
+        this->Logger()->error("AddSubscriberToCommandRead: failed to create provided interface \"{}\"", interface_provided);
         return false;
     }
 
@@ -1149,9 +1131,7 @@ bool mtsROSBridge::AddSubscriberToCommandRead(const std::string & interface_prov
                                                 new_sub->m_cisst_data,
                                                 command)) {
         CISST_RAL_ERROR("mtsROSBridge::AddSubscriberToCommandRead: failed to add command read to provided interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddSubscriberToCommandRead: failed to add command read \""
-                                 << command << "\" to provided interface \""
-                                 << interface_provided << "\"" << std::endl;
+        this->Logger()->error("AddSubscriberToCommandRead: failed to add command read \"{}\" to provided interface \"{}\"", command, interface_provided);
         delete new_sub;
         return false;
     }
@@ -1175,9 +1155,7 @@ bool mtsROSBridge::AddSubscriberToEventWrite(const std::string & interface_provi
     if (!interfaceProvided->AddEventWrite(new_sub->m_function,
                                           event, _cisst_t())) {
         CISST_RAL_ERROR("mtsROSBridge::AddSubscriberToEventWrite: failed to add event to provided interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddSubscriberToEventWrite: failed to add event \""
-                                 << event << "\" to provided interface \""
-                                 << interface_provided << "\"" << std::endl;
+        this->Logger()->error("AddSubscriberToEventWrite: failed to add event \"{}\" to provided interface \"{}\"", event, interface_provided);
         delete new_sub;
         return false;
     }
@@ -1199,8 +1177,7 @@ bool mtsROSBridge::AddServiceFromCommandRead(const std::string & interface_requi
     }
     if (!interfaceRequired) {
         CISST_RAL_ERROR("mtsROSBridge::AddServiceFromCommandRead: failed to create required interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddServiceFromCommandRead: failed to create required interface \""
-                                 << interface_required << "\"" << std::endl;
+        this->Logger()->error("AddServiceFromCommandRead: failed to create required interface \"{}\"", interface_required);
         return false;
     }
 
@@ -1210,8 +1187,7 @@ bool mtsROSBridge::AddServiceFromCommandRead(const std::string & interface_requi
 
     if (!interfaceRequired->AddFunction(function, newService->m_function)) {
         CISST_RAL_ERROR("mtsROSBridge::AddServiceFromCommandRead: failed to create function.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddServiceFromCommandRead: failed to create function \""
-                                 << function << "\"" << std::endl;
+        this->Logger()->error("AddServiceFromCommandRead: failed to create function \"{}\"", function);
         delete newService;
         return false;
     }
@@ -1230,8 +1206,7 @@ bool mtsROSBridge::AddServiceFromCommandQualifiedRead(const std::string & interf
     }
     if (!interfaceRequired) {
         CISST_RAL_ERROR("mtsROSBridge::AddServiceFromCommandQualifiedRead: failed to create required interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddServiceFromCommandQualifiedRead: failed to create required interface \""
-                                 << interface_required << "\"" << std::endl;
+        this->Logger()->error("AddServiceFromCommandQualifiedRead: failed to create required interface \"{}\"", interface_required);
         return false;
     }
 
@@ -1241,8 +1216,7 @@ bool mtsROSBridge::AddServiceFromCommandQualifiedRead(const std::string & interf
 
     if (!interfaceRequired->AddFunction(function, newService->m_function)) {
         CISST_RAL_ERROR("mtsROSBridge::AddServiceFromCommandQualifiedRead: failed to create function.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddServiceFromCommandQualifiedRead: failed to create function \""
-                                 << function << "\"" << std::endl;
+        this->Logger()->error("AddServiceFromCommandQualifiedRead: failed to create function \"{}\"", function);
         delete newService;
         return false;
     }

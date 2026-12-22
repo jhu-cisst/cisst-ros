@@ -212,9 +212,7 @@ bool mtsROSBridge::AddPublisherFromEventVoid(const std::string & interfaceRequir
     if (!interfaceRequired->AddEventHandlerVoid(&mtsROSEventVoidPublisher::EventHandler, new_pub, eventName))
         {
             CISST_RAL_ERROR("mtsROSBridge::AddPublisherFromEventVoid: failed to add event handler to required interface.");
-            CMN_LOG_CLASS_INIT_ERROR << "AddPublisherFromEventVoid: failed to add event handler for \""
-                                     << eventName << "\" to required interface \""
-                                     << interfaceRequiredName << "\"" << std::endl;
+            this->Logger()->error("AddPublisherFromEventVoid: failed to add event handler for \"{}\" to required interface \"{}\"", eventName, interfaceRequiredName);
             delete new_pub;
             return false;
         }
@@ -232,16 +230,14 @@ bool mtsROSBridge::Addtf2BroadcasterFromCommandRead(const std::string & interfac
     }
     if (!interfaceRequired) {
         CISST_RAL_ERROR("mtsROSBridge::Addtf2BroadcasterFromCommandRead: failed to create required interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "Addtf2BroadcasterFromCommandRead: failed to create required interface \""
-                                 << interfaceRequiredName << "\"" << std::endl;
+        this->Logger()->error("Addtf2BroadcasterFromCommandRead: failed to create required interface \"{}\"", interfaceRequiredName);
         return false;
     }
     mtsROSPublisherBase * new_pub =
         new mtsROStf2Broadcaster(interfaceRequiredName + "::" + functionName, m_node);
     if (!interfaceRequired->AddFunction(functionName, new_pub->m_function)) {
         CISST_RAL_ERROR("mtsROSBridge::Addtf2BroadcasterFromCommandRead: failed to create function.");
-        CMN_LOG_CLASS_INIT_ERROR << "Addtf2BroadcasterFromCommandRead: faild to create function \""
-                                 << functionName << "\"" << std::endl;
+        this->Logger()->error("Addtf2BroadcasterFromCommandRead: faild to create function \"{}\"", functionName);
         delete new_pub;
         return false;
     }
@@ -263,9 +259,7 @@ bool mtsROSBridge::AddLogFromEventWrite(const std::string & interfaceRequiredNam
     mtsROSEventWriteLog * new_pub = new mtsROSEventWriteLog(level, m_node);
     if (!interfaceRequired->AddEventHandlerWrite(&mtsROSEventWriteLog::EventHandler, new_pub, eventName)) {
         CISST_RAL_ERROR("mtsROSBridge::AddLogFromEventWrite: failed to add event handler to required interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddLogFromEventWrite: failed to add event handler for \""
-                                 << eventName << "\" to required interface \""
-                                 << interfaceRequiredName << "\"" << std::endl;
+        this->Logger()->error("AddLogFromEventWrite: failed to add event handler for \"{}\" to required interface \"{}\"", eventName, interfaceRequiredName);
         delete new_pub;
         return false;
     }
@@ -283,16 +277,14 @@ bool mtsROSBridge::AddSubscriberToCommandVoid(const std::string & interfaceRequi
     }
     if (!interfaceRequired) {
         CISST_RAL_ERROR("mtsROSBridge::AddSubscriberToCommandVoid: failed to create required interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddSubscriberToCommandVoid: faild to create required interface \""
-                                 << interfaceRequiredName << "\"" << std::endl;
+        this->Logger()->error("AddSubscriberToCommandVoid: faild to create required interface \"{}\"", interfaceRequiredName);
         return false;
     }
 
     mtsROSSubscriberVoid * new_sub = new mtsROSSubscriberVoid(topicName, m_node);
     if (!interfaceRequired->AddFunction(functionName, new_sub->m_function)) {
         CISST_RAL_ERROR("mtsROSBridge::AddSubscriberToCommandVoid: failed to create function.");
-        CMN_LOG_CLASS_INIT_ERROR << "AddSubscriberToCommandVoid: failed to create function \""
-                                 << functionName << "\"" << std::endl;
+        this->Logger()->error("AddSubscriberToCommandVoid: failed to create function \"{}\"", functionName);
         delete new_sub;
         return false;
     }
@@ -316,8 +308,7 @@ bool mtsROSBridge::AddPublisherFromCommandVoid(const std::string & interfaceProv
     if (!interfaceProvided->AddCommandVoid(&mtsROSCommandVoidPublisher::Command,
                                            new_pub, commandName)) {
         CISST_RAL_ERROR("mtsROSBridge::AddPublisherFromCommandVoid: failed to create provided interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "mtsROSBridge::AddPublisherFromCommandVoid: failed to create provided interface \""
-                                 << interfaceProvidedName << "\"" << std::endl;
+        this->Logger()->error("mtsROSBridge::AddPublisherFromCommandVoid: failed to create provided interface \"{}\"", interfaceProvidedName);
         delete new_pub;
         return false;
     }
@@ -338,9 +329,7 @@ bool mtsROSBridge::AddSubscriberToEventVoid(const std::string & interfaceProvide
     if (!interfaceProvided->AddEventVoid(new_sub->m_function,
                                          eventName)) {
         CISST_RAL_ERROR("mtsROSBridge::AddSubscriberToEventVoid: failed to add event to provided interface.");
-        CMN_LOG_CLASS_INIT_ERROR << "mtsROSBridge::AddSubscriberToEventVoid: failed to add event \""
-                                 << eventName << "\" to provided interface \""
-                                 << interfaceProvidedName << "\"" << std::endl;
+        this->Logger()->error("mtsROSBridge::AddSubscriberToEventVoid: failed to add event \"{}\" to provided interface \"{}\"", eventName, interfaceProvidedName);
         delete new_sub;
         return false;
     }

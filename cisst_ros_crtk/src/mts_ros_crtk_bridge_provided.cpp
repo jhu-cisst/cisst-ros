@@ -120,8 +120,7 @@ void mts_ros_crtk_bridge_provided::Configure(const std::string & _json_file)
     Json::Value _json_config;
     Json::Reader _json_reader;
     if (!_json_reader.parse(_json_stream, _json_config)) {
-        CMN_LOG_CLASS_INIT_ERROR << "Configure: failed to parse configuration\n"
-                                 << _json_reader.getFormattedErrorMessages();
+        this->Logger()->error("Configure: failed to parse configuration\n{}", _json_reader.getFormattedErrorMessages());
         return;
     }
 
@@ -133,26 +132,25 @@ void mts_ros_crtk_bridge_provided::ConfigureJSON(const Json::Value & _json_confi
     Json::Value _json_value;
     const Json::Value _interfaces = _json_config["interfaces"];
     if (_interfaces.empty()) {
-        CMN_LOG_CLASS_INIT_WARNING << "ConfigureJSON: no \"interfaces\" defined, this will not add any ROS CRTK bridge"
-                                   <<  std::endl;
+        this->Logger()->warn("ConfigureJSON: no \"interfaces\" defined, this will not add any ROS CRTK bridge");
     }
     for (unsigned int index = 0; index < _interfaces.size(); ++index) {
         _json_value = _interfaces[index]["component"];
         if (_json_value.empty()) {
-            CMN_LOG_CLASS_INIT_ERROR << "ConfigureJSON: all \"interfaces\" must define \"component\"" << std::endl;
+            this->Logger()->error("ConfigureJSON: all \"interfaces\" must define \"component\"");
             return;
         }
         // future implementation could also support interface-required
         std::string _component_name = _json_value.asString();
         _json_value = _interfaces[index]["interface-provided"];
         if (_json_value.empty()) {
-            CMN_LOG_CLASS_INIT_ERROR << "ConfigureJSON: all \"interfaces\" must define \"interface-provided\"" << std::endl;
+            this->Logger()->error("ConfigureJSON: all \"interfaces\" must define \"interface-provided\"");
             return;
         }
         std::string _interface_name = _json_value.asString();
         _json_value = _interfaces[index]["namespace"];
         if (_json_value.empty()) {
-            CMN_LOG_CLASS_INIT_ERROR << "ConfigureJSON: all \"interfaces\" must define \"namespace\"" << std::endl;
+            this->Logger()->error("ConfigureJSON: all \"interfaces\" must define \"namespace\"");
             return;
         }
         std::string _name = _json_value.asString();
@@ -184,7 +182,7 @@ void mts_ros_crtk_bridge_provided::ConfigureJSON(const Json::Value & _json_confi
     // commands/functions/events to bridge before connecting
     _json_value = _json_config["skip-connect"];
     if (!_json_value.empty() && _json_value.asBool()) {
-        CMN_LOG_CLASS_INIT_WARNING << "ConfigureJSON: \"skip-connect\" set to \"true\", user is responsible for connecting components" <<  std::endl;
+        this->Logger()->warn("ConfigureJSON: \"skip-connect\" set to \"true\", user is responsible for connecting components");
     } else {
         mtsComponentManager::GetInstance()->AddComponent(this);
         Connect();
@@ -207,8 +205,7 @@ void mts_ros_crtk_bridge_provided::bridge_all_interfaces_provided(const std::str
     mtsManagerLocal * _component_manager = mtsComponentManager::GetInstance();
     mtsComponent * _component = _component_manager->GetComponent(_component_name);
     if (!_component) {
-        CMN_LOG_CLASS_INIT_ERROR << "bridge_all_interfaces_provided: unable to find component \""
-                                 << _component_name << "\"" << std::endl;
+        this->Logger()->error("bridge_all_interfaces_provided: unable to find component \"{}\"", _component_name);
         return;
     }
     // search for all interfaces provided
@@ -240,16 +237,13 @@ void mts_ros_crtk_bridge_provided::bridge_interface_provided(const std::string &
     mtsManagerLocal * _component_manager = mtsComponentManager::GetInstance();
     mtsComponent * _component = _component_manager->GetComponent(_component_name);
     if (!_component) {
-        CMN_LOG_CLASS_INIT_ERROR << "bridge_interface_provided: unable to find component \""
-                                 << _component_name << "\"" << std::endl;
+        this->Logger()->error("bridge_interface_provided: unable to find component \"{}\"", _component_name);
         return;
     }
     // then try to find the interface
     mtsInterfaceProvided * _interface_provided = _component->GetInterfaceProvided(_interface_name);
     if (!_interface_provided) {
-        CMN_LOG_CLASS_INIT_ERROR << "bridge_interface_provided: unable to find provided interface \""
-                                 << _interface_name << "\" on component \""
-                                 << _component_name << "\"" << std::endl;
+        this->Logger()->error("bridge_interface_provided: unable to find provided interface \"{}\" on component \"{}\"", _interface_name, _component_name);
         return;
     }
 
@@ -624,9 +618,7 @@ void mts_ros_crtk_bridge_provided::add_factory_source(const std::string & _compo
     // first, make sure this doesn't already exist
     auto found = m_factories.find(source);
     if (found != m_factories.end()) {
-        CMN_LOG_CLASS_INIT_WARNING << "add_factory_source: factory already added for component \""
-                                   << _component_name << "\" with interface \""
-                                   << _interface_name << "\"" << std::endl;
+        this->Logger()->warn("add_factory_source: factory already added for component \"{}\" with interface \"{}\"", _component_name, _interface_name);
         return;
     }
 
@@ -648,8 +640,7 @@ void mts_ros_crtk_bridge_provided::add_factory_source(const std::string & _compo
         m_connections.Add(this->GetName(), _req_interface_name,
                           _component_name, _interface_name);
     } else {
-        CMN_LOG_CLASS_INIT_ERROR << "add_factory_source: there's already an interface name \""
-                                 << _req_interface_name << "\"" << std::endl;
+        this->Logger()->error("add_factory_source: there's already an interface name \"{}\"", _req_interface_name);
         return;
     }
 }
@@ -694,18 +685,13 @@ bool mts_ros_crtk_bridge_provided::argument_type_is_expected(const std::string &
     try {
         _expected = m_signatures.at(_command);
     } catch (...) {
-        CMN_LOG_CLASS_INIT_ERROR << this->GetName()
-                                 << ": command \"" << _command
-                                 << "\" not found in list of known CRTK signatures" << std::endl;
+        this->Logger()->error("{}: command \"{}\" not found in list of known CRTK signatures", this->GetName(), _command);
 
     }
     if (_actual == _expected) {
         return true;
     }
-    CMN_LOG_CLASS_INIT_ERROR << this->GetName()
-                             << ": expected argument type \"" << _expected
-                             << "\" for command \"" << _command
-                             << "\" but found \"" << _actual << std::endl;
+    this->Logger()->error("{}: expected argument type \"{}\" for command \"{}\" but found \"{}", this->GetName(), _expected, _command, _actual);
     return false;
 }
 

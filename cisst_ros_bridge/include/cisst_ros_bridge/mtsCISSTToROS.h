@@ -134,10 +134,7 @@ namespace mts_cisst_to_ros {
                 rosData.header.stamp = cisst_ral::now(node);
             }
         } catch (std::exception & e) {
-            CMN_LOG_RUN_ERROR << "cisst_header_to_ros_header caught exception \""
-                              << e.what()
-                              << "\"while computing timestamp for \"" << debugInfo
-                              << "\"" << std::endl;
+            cmnLog::Logger()->error("cisst_header_to_ros_header caught exception \"{}\"while computing timestamp for \"{}\"", e.what(), debugInfo);
         }
     }
 
